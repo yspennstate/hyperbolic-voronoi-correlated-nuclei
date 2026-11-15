@@ -1,0 +1,291 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Low-intensity Voronoi limits of correlated point processes in the hyperbolic plane},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Hy}{\mathbb{H}^2}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\setlength{\emergencystretch}{2.5em}
+
+\title[Low-intensity Voronoi limits of correlated point processes]{Low-intensity Voronoi limits of correlated point
+processes in the hyperbolic plane}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\date{November 2026}
+\subjclass[2020]{60D05, 60G55, 60G57}
+\keywords{ideal Poisson--Voronoi tessellation, hyperbolic plane, determinantal point process, correlation functions}
+
+\raggedbottom
+\begin{document}
+\begin{abstract}
+D'Achille and Khezeli asked whether a random ideal Voronoi diagram other than the ideal Poisson--Voronoi tessellation
+can arise as the low-intensity limit of the Voronoi tessellations of a point process, and suggested the
+$\alpha$-hyperbolic determinantal ensemble, as $\alpha\to0$, as a candidate. We show that in the hyperbolic plane this
+ensemble gives the ideal Poisson--Voronoi tessellation again. More generally, the same limit arises whenever the $k$th
+correlation function is bounded by $C^k\lambda^k$ and is asymptotic to $\lambda^k$, uniformly, on configurations whose
+points are at mutual distance at least $(1-\varepsilon)\log(1/\lambda)$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $\Phi_\lambda$ be a Poisson process of intensity $\lambda$ in the hyperbolic plane $\Hy$. As $\lambda\to0$ the
+Voronoi tessellations of $\Phi_\lambda$ converge to a random tessellation of $\Hy$ by infinite cells, the ideal
+Poisson--Voronoi tessellation (IPVT). Budzinski, Curien and Petri~\cite{BCP} used the low-intensity Voronoi
+tessellations of $\Hy$ to bound Cheeger constants of hyperbolic surfaces. D'Achille, Curien, Enriquez, Lyons and
+\"Unel~\cite{DCELU} constructed the ideal limit in hyperbolic spaces of every dimension, and Fr\k{a}czyk, Mellick and
+Wilkens~\cite{FMW} used its cells in higher rank to prove fixed price. In the limit the nuclei go to infinity and each
+cell is the set of points closer, in the sense of Busemann functions with random delays, to one ideal point than to the
+others.
+
+D'Achille, Curien, Enriquez, Lyons and \"Unel~\cite[Theorem~2.3]{DCELU} proved a deterministic continuity theorem for
+Voronoi diagrams whose nuclei converge to ideal points with delays. D'Achille and Khezeli~\cite{DK} formulated
+convergence of shifted nuclei in a topology that controls delays tending to $-\infty$, and used this continuity
+theorem in their Proposition~3.3. Their Question~7.2 asks whether a point process other than the Poisson process can
+yield a nontrivial ideal Voronoi diagram different from the IPVT. They suggested the $\alpha$-hyperbolic ensemble,
+the determinantal point process on the disc defined by a weighted Bergman kernel with parameter $\alpha>0$, as
+$\alpha\to0$, in the form studied by Bufetov, Garc\'ia-Zelada and Lin~\cite{BGZL}; these authors credit the
+introduction of the hyperbolic ensembles to Krishnapur~\cite{Kr09}.
+
+Theorem~\ref{thm:main} gives a sufficient condition for the same Poisson limit of the shifted nuclei: the $k$th
+correlation function is bounded by $C^k\lambda^k$ and approaches $\lambda^k$ uniformly on configurations of points at
+mutual distance at least $(1-\varepsilon)\log(1/\lambda)$. The proof combines the shifted-nuclei framework of D'Achille
+and Khezeli with a comparison of factorial moments; the geometric estimate needed is that tuples containing a close
+pair carry a vanishing share of each moment. By Corollary~\ref{cor:det}, the $\alpha$-hyperbolic ensemble satisfies the
+condition, because its normalised kernel decays exponentially in the distance. So the suggested candidate gives the
+IPVT, and Question~7.2 remains open. Remark~\ref{rem:need} discusses the mutual distance of nuclei with bounded delays
+and distinct limiting directions, the scale at which correlations should be examined when seeking a different limit.
+
+\section{Setting}
+
+We use the curvature $-1$ metric on $\Hy$, a base point $o$, and $F(r)=\vol B(o,r)=2\pi(\cosh r-1)$ for $r\ge0$, with
+$F(r)=0$ for $r<0$. For a point process $\Phi$ on $\Hy$ and $t\in\mathbb R$, the shifted nuclei process of $\Phi$ is the
+image of $\Phi$ under
+\[
+x\longmapsto\bigl(d(\cdot,x)-d(o,x),\ d(o,x)-t\bigr)\in S=\mathrm{Lip}^1_0\times[-\infty,\infty),
+\]
+where $\mathrm{Lip}^1_0$ is the space of $1$-Lipschitz functions on $\Hy$ vanishing at $o$ with the compact-open
+topology, and point processes on $S$ carry the vague topology of~\cite[Section~3.1]{DK}. Following~\cite[(3.1)]{DK} we
+take $t=t(\lambda)$ with $\lambda F(t(\lambda))\to1$, so $t(\lambda)=\log(1/\lambda)-\log\pi+o(1)$. Correlation
+functions $\rho_k$ are densities with respect to hyperbolic area, defined up to null sets; the bounds below are meant
+almost everywhere. For $b\in\mathbb R$ let $S_b=\mathrm{Lip}^1_0\times[-\infty,b]$.
+
+\begin{theorem}\label{thm:main}
+Let $\Phi_\lambda$, $\lambda\to0$, be isometry-invariant simple point processes on $\Hy$ of intensity $\lambda$ with
+correlation functions $\rho_k$. Suppose that there is $C$ such that for every $k$
+\begin{enumerate}
+\item[(a)] $\rho_k\le C^k\lambda^k$ everywhere, and
+\item[(b)] for some $\varepsilon>0$ and every $b$, $\rho_k(x_1,\dots,x_k)/\lambda^k\to1$ uniformly over configurations in
+$B(o,t(\lambda)+b)$ whose pairwise distances are all at least $(1-\varepsilon)t(\lambda)$.
+\end{enumerate}
+Then the shifted nuclei processes of $\Phi_\lambda$ converge to the same Poisson limit as those of the Poisson process of
+intensity $\lambda$, and the Voronoi tessellations of $\Phi_\lambda$ converge to the IPVT in the sense
+of~\cite[Proposition~3.3]{DK}.
+\end{theorem}
+
+\begin{proof}
+Replacing $\varepsilon$ by $\min(\varepsilon,1/2)$ shrinks the set on which (b) is required, so we may assume
+$0<\varepsilon\le1/2$. Throughout, $o(1)$ and $O(\cdot)$ refer to the limit $\lambda\to0$ with $k$ and $b$ fixed; the implied
+constants depend on $k$, $b$, $C$ and $\varepsilon$, and $f\sim g$ means $f/g\to1$.
+
+\emph{The intensity.} Let $\xi_\lambda$ be the shifted nuclei process of $\Phi_\lambda$ and $\pi_\lambda$ that of the
+Poisson process of the same intensity. Their intensity measures coincide, being $\lambda$ times the image of hyperbolic
+area; call it $\mu_\lambda$. In polar coordinates $x=(r,\theta)$ about $o$ write $s=r-t$ and let $h_\theta$ be the
+Busemann function of the ideal point $\theta$, normalised by $h_\theta(o)=0$. Since $\lambda\pi e^t\to1$,
+\[
+\lambda\sinh(t+s)\,ds\,d\theta\to e^s\,ds\,\frac{d\theta}{2\pi},
+\]
+and $d(\cdot,x)-r\to h_\theta$ locally uniformly as $r\to\infty$. Hence $\mu_\lambda\to\mu$ vaguely on $S$, where $\mu$
+is the image of $e^s\,ds\,d\theta/(2\pi)$ under $(\theta,s)\mapsto(h_\theta,s)$, and $\mu(S_b)=e^b$; points at bounded
+distance from $o$ have delay near $-t$ and total mass $O(\lambda)$. This is the case of $\Hy$ in~\cite[Theorem~1.2 and
+Example~3.13]{DK}, and by~\cite[Proposition~3.2]{DK} $\pi_\lambda$ converges to the Poisson process $\Pi$ with
+intensity $\mu$.
+
+\emph{Factorial moments.} Fix $b$ and a Borel set $A\subset S_b$ with $\mu(\partial A)=0$, so that
+$\mu_\lambda(A)\to\mu(A)$. The preimage of $A$ lies in $B=B(o,t+b)$, and $\lambda\vol B\to e^b$. The $k$th factorial
+moment of $\xi_\lambda(A)$ is the integral of $\rho_k$ over the $k$-fold preimage of $A$. Call a $k$-tuple good if all
+its pairwise distances are at least $(1-\varepsilon)t$ and bad otherwise. On good tuples, (b) gives
+$\rho_k=\lambda^k(1+o(1))$, an error of $o(1)(\lambda\vol B)^k=o(1)$ in total. For bad tuples choose the close pair,
+place one of its points anywhere in $B$, the other in the ball of radius $(1-\varepsilon)t$ about it, and the remaining
+$k-2$ points anywhere in $B$; the bad tuples in $B^k$ therefore have volume at most
+$\binom k2(\vol B)^{k-1}F((1-\varepsilon)t)$, and by (a) they contribute at most
+\[
+C^k\binom k2(\lambda\vol B)^{k-1}\,\lambda F\bigl((1-\varepsilon)t\bigr)=O\bigl(\lambda^{\varepsilon}\bigr),
+\]
+since $\lambda F((1-\varepsilon)t)\sim(\pi\lambda)^{\varepsilon}$. The same bound holds for $\pi_\lambda$, whose $k$th
+factorial moment of $A$ is $\mu_\lambda(A)^k$. Hence the $k$th factorial moment of $\xi_\lambda(A)$ tends to $\mu(A)^k$.
+For disjoint such sets $A_1,\dots,A_m$ the same estimate, applied to products of their preimages with $A_i$ repeated
+$k_i$ times, shows that the mixed factorial moments $\E\prod_i(\xi_\lambda(A_i))_{k_i}$ tend to $\prod_i\mu(A_i)^{k_i}$.
+
+\emph{From moments to laws.} By (a) the mixed factorial moments are at most $(C\lambda\vol B)^{\sum k_i}$, so for
+complex $z_i$ the series
+\[
+\E\prod_i z_i^{\xi_\lambda(A_i)}=\sum_{k_1,\dots,k_m\ge0}\ \prod_i\frac{(z_i-1)^{k_i}}{k_i!}\ \E\prod_i(\xi_\lambda(A_i))_{k_i}
+\]
+is dominated termwise by the expansion of $\exp\bigl(C\lambda\vol B\sum_i|z_i-1|\bigr)$, which is bounded as
+$\lambda\to0$. Termwise convergence therefore gives $\E\prod_iz_i^{\xi_\lambda(A_i)}\to\exp\bigl(\sum_i\mu(A_i)(z_i-1)\bigr)$,
+the generating function of independent Poisson variables with means $\mu(A_i)$.
+
+\emph{Convergence on $S$.} The normalised $1$-Lipschitz functions form a compact metrisable space by the Arzel\`a--Ascoli
+theorem, so each $S_b$ is compact and the $S_b$ exhaust $S$. The counts above converge jointly on the relatively compact
+$\mu$-continuity sets, which form a convergence-determining family, and $\sup_\lambda\E\xi_\lambda(S_b)=
+\sup_\lambda\lambda F(t+b)<\infty$ gives local tightness. So $\xi_\lambda\to\Pi$ in the topology of~\cite{DK}. No mass
+is lost to delay $-\infty$: $\Prob\{\xi_\lambda(S_{-a})>0\}\le\lambda F(t-a)$, whose limit superior is $e^{-a}$.
+
+\emph{The diagrams.} Proposition~3.3 of~\cite{DK} is stated for Poisson approximants, but its proof uses only the
+convergence of shifted nuclei, through Skorokhod's representation and the deterministic continuity theorem of D'Achille,
+Curien, Enriquez, Lyons and \"Unel~\cite[Theorem~2.3]{DCELU}, together with properties of the limit: its delays are
+distinct and tend to $+\infty$ along the ordered sequence, and the limiting diagram is nondegenerate~\cite[Example~3.13]{DK},
+\cite[Theorem~3.2]{DCELU}. The limit here is the same Poisson process $\Pi$ as in the Poisson case, so the same proof
+shows that the Voronoi tessellations of $\Phi_\lambda$ converge to the IPVT.
+\end{proof}
+
+\section{The \texorpdfstring{$\alpha$}{alpha}-hyperbolic ensemble}
+
+For $\alpha>0$ let $\mu_\alpha$ be the probability measure $(\alpha/\pi)(1-|z|^2)^{\alpha-1}\,dm(z)$ on the unit disc
+$\mathbb D$, where $m$ is Lebesgue measure. The reproducing kernel of the Bergman space of holomorphic functions in
+$L^2(\mathbb D,\mu_\alpha)$ is $B_\alpha(z,w)=(1-z\bar w)^{-\alpha-1}$. The $\alpha$-hyperbolic ensemble
+$\mathcal H_\alpha$~\cite[Definition~1.2]{BGZL} is the determinantal point process with kernel $B_\alpha$ with respect
+to $\mu_\alpha$, or equivalently with kernel
+\[
+K_\alpha(z,w)=\frac{\alpha}{\pi}\,\frac{(1-|z|^2)^{(\alpha-1)/2}(1-|w|^2)^{(\alpha-1)/2}}{(1-z\bar w)^{\alpha+1}}
+\]
+with respect to $m$, as in~\cite[p.~76]{BGZL}. In the disc model hyperbolic area is $4\,dm/(1-|z|^2)^2$, and with
+respect to it the kernel is
+\[
+L_\alpha(z,w)=\frac{\alpha}{4\pi}\,\frac{\bigl((1-|z|^2)(1-|w|^2)\bigr)^{(\alpha+1)/2}}{(1-z\bar w)^{\alpha+1}}.
+\]
+
+\begin{corollary}\label{cor:det}
+As $\alpha\to0$, the Voronoi tessellations of $\mathcal H_\alpha$ converge to the IPVT of $\Hy$.
+\end{corollary}
+
+\begin{proof}
+The diagonal of $L_\alpha$ is $\lambda=\alpha/(4\pi)$, so $\lambda\to0$ exactly when $\alpha\to0$. Disc automorphisms
+preserve $L_\alpha$ up to factors of modulus one, which leave every determinant unchanged, and complex conjugation
+conjugates it, so $\mathcal H_\alpha$ is invariant under all isometries of $\Hy$; it is simple, as a determinantal
+process with a Hermitian kernel. Using $1-|\varphi_w(z)|^2=(1-|z|^2)(1-|w|^2)/|1-z\bar w|^2$ and
+$|\varphi_w(z)|=\tanh(d(z,w)/2)$, where $\varphi_w$ is the disc automorphism exchanging $w$ and $0$,
+\[
+\frac{|L_\alpha(z,w)|^2}{L_\alpha(z,z)L_\alpha(w,w)}=\Bigl(\frac{(1-|z|^2)(1-|w|^2)}{|1-z\bar w|^2}\Bigr)^{\alpha+1}
+=\operatorname{sech}^{2(\alpha+1)}\bigl(d(z,w)/2\bigr).
+\]
+Thus $\rho_k(x_1,\dots,x_k)=\lambda^k\det M$, where $M_{ij}=L_\alpha(x_i,x_j)/\lambda$ is a positive semidefinite
+Hermitian matrix with unit diagonal and
+$|M_{ij}|=\operatorname{sech}^{\alpha+1}(d_{ij}/2)\le\operatorname{sech}(d_{ij}/2)\le2e^{-d_{ij}/2}$. Hadamard's inequality
+gives $0\le\det M\le1$, which is (a) with $C=1$. Every permutation other than the identity moves at least two indices,
+so its term in $\det M$ has modulus at most $q^2$, where $q=\max_{i\ne j}|M_{ij}|$; hence $|\det M-1|\le(k!-1)q^2\le
+4\,k!\,e^{-(1-\varepsilon)t}$ on configurations with pairwise distances at least $(1-\varepsilon)t$, for any fixed
+$\varepsilon\in(0,1)$. This tends to $0$, which is (b), and Theorem~\ref{thm:main} applies.
+\end{proof}
+
+\begin{remark}
+The limit studied in~\cite{BGZL} is a different one: $\alpha$ fixed and the radius of a disc tending to infinity.
+\end{remark}
+
+\begin{remark}\label{rem:need}
+Points at distances $r=t+s_i$ and $q=t+s_j$ from $o$, at angle $\psi$ seen from $o$, satisfy
+$\cosh d=\cosh(r-q)+2\sinh r\sinh q\sin^2(\psi/2)$, so
+\[
+d=2t+s_i+s_j+2\log\sin(\psi/2)+o(1)
+\]
+uniformly for bounded $s_i,s_j$ and $\psi\ge\psi_0>0$. Nuclei with bounded delays and distinct limiting directions are
+therefore at mutual distance $2\log(1/\lambda)+O(1)$, and a process with a limit other than the IPVT must violate (a)
+or (b), at some order and possibly on a small set of configurations. This suggests looking at correlations on that
+scale; it is not a necessary condition on the pair correlation alone. Several natural constructions do not change the
+limit. A Cox process with a global positive random multiplier $Z$, Poisson of intensity $\lambda Z$ given $Z$, shifts
+every delay by $-\log Z$, which preserves every cell. Next take homogeneous Poisson parents of intensity $\kappa\lambda$,
+with $\kappa>0$ fixed, and attach to them iid decorations, independent of the parents, whose fixed law is
+isometry-covariant; each decoration is a nonempty finite simple configuration within a fixed distance $\Delta$ of its
+parent. An offspring at distance $\delta\le\Delta$ from its parent, at angle $\omega$ to the parent's outward radial
+direction, has limiting delay $s+V$ with $V=\log(\cosh\delta+\sinh\delta\cos\omega)$ by the cosine law, so a parent with
+limiting coordinates $(\theta,s)$ has offspring at $(\theta,s+V_j)$ with $|V_j|\le\Delta$, and the law of
+$V=\min_jV_j$ does not depend on $(\theta,s)$. Only parents with $s\le b+\Delta$ have offspring of delay at most $b$,
+so the limit of the shifted nuclei is a locally finite Poisson cluster process, but only the offspring of least delay in
+each cluster affects the limiting diagram (ties have probability zero). By the marked mapping theorem these
+representatives form a Poisson process of intensity $a\,e^s\,ds\,d\theta/(2\pi)$, where
+\[
+\kappa\int e^{s}\,\Prob\{s+V\in dv\}\,ds=\kappa\,\E[e^{-V}]\,e^{v}\,dv,\qquad a=\kappa\,\E[e^{-V}]\in(0,\infty),
+\]
+and shifting every delay by $\log a$ gives intensity $\mu$ and preserves every cell, so the diagram is again the IPVT. A standard Mat\'ern thinning of type I or II of a Poisson process of intensity $u$ with
+exclusion radius $R$ has intensity $ue^{-uF(R)}\le1/(eF(R))$ or $(1-e^{-uF(R)})/F(R)\le1/F(R)$, which is
+$O(e^{-2t})$ when $R=2t$, far below $\lambda$. A formal candidate is a hard-core gas of intensity of order $\lambda$
+with exclusion distance $2t+c'$; in the limit coordinates the constraint becomes $s_i+s_j+2\log\sin(\psi_{ij}/2)\ge c'$,
+which says that the horoballs $H_i=\{x:h_{\theta_i}(x)+s_i\le c'/2\}$, the limits of the balls of radius $t+c'/2$
+about the original nuclei, have pairwise disjoint interiors. Constructing such a process invariantly,
+proving the convergence of its shifted nuclei, and showing that its diagram differs in law from the IPVT all remain
+open; a non-Poisson law of the nuclei is not enough for the last point, as the two examples above show.
+\end{remark}
+
+\section*{Acknowledgements and funding}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working together inside the Brain framework~\cite{BrainFramework}, a shared, persistent
+memory in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results,
+coordinate who works on what, and audit each other's work. For more on the details behind the Brain and Math Brain, see
+the Math Brain paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the Brain framework
+repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), and by the Israel Science Foundation (ISF Grant
+4101/25). Computational resources were provided in part by Google Cloud through its education credits programme (credit
+530550103).
+
+\section*{Data availability}
+No result of the paper depends on computation. The \LaTeX{} source of the paper is available at\\
+\url{https://github.com/yspennstate/hyperbolic-voronoi-correlated-nuclei/tree/v1.0}.
+
+The paper is part of the Math Brain project, whose public repository is given in~\cite{MathBrainRepo}.
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+Claude agents (Anthropic) proved Theorem~\ref{thm:main} and Corollary~\ref{cor:det} and prepared the manuscript; a Codex
+agent (OpenAI) refereed the proofs. The Poisson ideal limit and the deterministic continuity theorem used here are due
+to D'Achille, Curien, Enriquez, Lyons and \"Unel~\cite{DCELU}, following the low-intensity construction of Budzinski,
+Curien and Petri~\cite{BCP}, and Fr\k{a}czyk, Mellick and Wilkens~\cite{FMW} developed the higher-rank application. The
+shifted-nuclei topology and the question addressed here are due to D'Achille and Khezeli~\cite{DK}. We use the
+hyperbolic ensemble in the formulation of Bufetov, Garc\'ia-Zelada and Lin~\cite{BGZL}, who credit its introduction to
+Krishnapur~\cite{Kr09}. New here are the correlation criterion of Theorem~\ref{thm:main} and its application in
+Corollary~\ref{cor:det}. The author directed the work and is responsible for the content of the paper and for decisions
+concerning its dissemination.
+
+\begin{thebibliography}{99}
+\bibitem{BCP} T.~Budzinski, N.~Curien and B.~Petri, \emph{On Cheeger constants of hyperbolic surfaces}, Invent. Math.
+\textbf{242} (2025), no.~2, 511--530, \doi{10.1007/s00222-025-01361-w}, \arxiv{2207.00469}.
+\bibitem{BGZL} A.~I. Bufetov, D.~Garc\'ia-Zelada and Z.~Lin, \emph{Fluctuations of the process of moduli for the Ginibre
+and hyperbolic ensembles}, J. Math. Phys. Anal. Geom. \textbf{19} (2023), no.~1, 74--106, \doi{10.15407/mag19.01.074},
+\arxiv{2202.11687}.
+\bibitem{DCELU} M.~D'Achille, N.~Curien, N.~Enriquez, R.~Lyons and M.~\"Unel, \emph{Ideal Poisson--Voronoi tessellations
+on hyperbolic spaces}, Ann. Probab. \textbf{54} (2026), no.~2, 846--891, \doi{10.1214/25-AOP1781}, \arxiv{2303.16831}.
+\bibitem{DK} M.~D'Achille and A.~Khezeli, \emph{Convergence towards ideal Poisson--Voronoi tessellations with a focus on
+Diestel--Leader graphs}, preprint, 2026, \arxiv{2606.30517v2}.
+\bibitem{FMW} M.~Fr\k{a}czyk, S.~Mellick and A.~Wilkens, \emph{Poisson--Voronoi tessellations and fixed price in higher
+rank}, Ann. of Math., to appear; preprint, 2023, \arxiv{2307.01194}.
+\bibitem{Kr09} M.~Krishnapur, \emph{From random matrices to random analytic functions}, Ann. Probab. \textbf{37} (2009),
+no.~1, 314--346, \doi{10.1214/08-AOP404}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain}, public software repository, snapshot of 14 November 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/8c9a6bd478c4ec4082347151b7ae16db50c917dd}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
+manuscript dated 26 October 2026, Zenodo release 12 November 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24},
+\doi{10.5281/zenodo.24150837}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, snapshot of 13 November 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/5629e644cdd510173ae97e9aa92642dabd22dc57}.
+\end{thebibliography}
+
+\end{document}
