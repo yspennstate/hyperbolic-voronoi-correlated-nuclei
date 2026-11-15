@@ -203,7 +203,7 @@ with no point of $\Pi$ at delay $c$. The sets $\Lip^1_0\times[-\infty,c]$ are co
 points of $\iota_{t_n}\Phi_n$ with delay at most $c$ are finitely many, as many as those of $\Pi$, and converge to them
 one by one; in particular the smallest delays converge, and no point of small delay can appear unseen. Only these
 points determine the cells on $B(o,r)$. Strict inequalities between finitely many of them hold with a positive margin
-on compact sets and survive small perturbations, and weak inequalities pass to the limit; by nondegeneracy this gives
+on compact subsets of the set where they are strict and survive small perturbations, and weak inequalities pass to the limit; by nondegeneracy this gives
 the local Fell convergence of the cells on $B(o,r)$, and the convergence of the marked processes.
 The marks used in~\cite{DK26} to break ties between equal delays play no role, since the delays of $\Pi$ are distinct.
 \end{proof}
@@ -365,8 +365,8 @@ error of the $k$-point correlation does not vanish on configurations in $B(o,t+b
 $2t-L$. This need not be the two-point correlation. Under (A), the IPVT is the limit whenever, for every $k$,
 $|\rho_k/\lambda^k-1|\le h_k(\min_{i\ne j}d(x_i,x_j))$ with $h_k$ independent of $\lambda$ and $h_k(r)\to0$ as
 $r\to\infty$, and also whenever the relative errors tend to zero uniformly beyond distance $(2-\delta)\log(1/\lambda)$
-for some $\delta>0$, since $2t-L$ eventually exceeds that distance. An envelope $h_k$ that depends on $\lambda$ also
-suffices if it tends to zero at distance $2t-L$. Decay of absolute errors, or relative decay for each fixed intensity
+for some $\delta>0$, since $2t-L$ eventually exceeds that distance. A nonincreasing envelope $h_{k,\lambda}$ that depends on
+$\lambda$ also suffices if $h_{k,\lambda}(2t-L)\to0$ for every fixed $L>0$. Decay of absolute errors, or relative decay for each fixed intensity
 without uniform control at this scale, does not by itself imply (B).
 
 The condition is necessary for a different limit, not sufficient, as the simplest example shows.
@@ -387,13 +387,16 @@ Short-range clustering does not change the limit either.
 \begin{example}[Poisson cluster processes]
 Take Poisson parents of intensity $\kappa\lambda$, with $\kappa>0$ fixed, and attach to them independent identically
 distributed decorations, independent of the parents, whose fixed law is isometry-covariant; each decoration is a
-nonempty finite simple configuration within a fixed distance $\Delta$ of its parent. An offspring at distance
+nonempty finite simple configuration within a fixed distance $\Delta$ of its parent, with finite mean size $\E N$.
+The offspring then have intensity $\kappa\lambda\E N$, and $\kappa=(\E N)^{-1}$ keeps it equal to $\lambda$. An offspring at distance
 $\delta\le\Delta$ from its parent, at angle $\omega$ to the parent's outward radial direction, has limiting delay
 $s+V$ with $V=\log(\cosh\delta+\sinh\delta\cos\omega)$ by the law of cosines, so a parent with limiting coordinates
 $(\theta,s)$ has offspring at $(\theta,s+V_j)$ with $|V_j|\le\Delta$, and the law of $V=\min_jV_j$ does not depend on
 $(\theta,s)$. Only parents with $s\le b+\Delta$ have offspring of delay at most $b$, so the limit of the shifted
 nuclei is a locally finite Poisson cluster process. Offspring of one parent share the direction $\theta$, so their limiting functions differ by constants
-and only the offspring of least delay has a nonempty cell (ties have probability zero). By the marked mapping theorem
+and only the offspring of least delay has a nonempty cell (ties have probability zero); the other offspring are
+eventually dominated on every fixed ball, so the finite comparison in the proof of Lemma~\ref{lem:transfer} carries the
+diagram limit from the representatives to all the offspring. By the marked mapping theorem
 these representatives form a Poisson process of intensity $a\,e^s\,ds\,d\theta/(2\pi)$, where
 \[
   \kappa\int e^{s}\,\Prob\{s+V\in dv\}\,ds=\kappa\,\E[e^{-V}]\,e^{v}\,dv,\qquad a=\kappa\,\E[e^{-V}]\in(0,\infty),
@@ -434,7 +437,7 @@ the Math Brain paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{Math
 repository~\cite{BrainFramework}.
 
 The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
-Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
 the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
 Capital, by the Israel Science Foundation (grant number 2258/19), and by the Israel Science Foundation (ISF Grant
 4101/25). Computational resources were provided in part by Google Cloud through its education credits program (credit
@@ -442,7 +445,7 @@ Capital, by the Israel Science Foundation (grant number 2258/19), and by the Isr
 
 \section*{Data availability}
 No data were generated or analysed for this paper. The \LaTeX{} source of this version is available at\\
-\url{https://github.com/yspennstate/hyperbolic-voronoi-correlated-nuclei/tree/v1.1}.
+\url{https://github.com/yspennstate/hyperbolic-voronoi-correlated-nuclei/tree/v1.1.1}.
 
 The paper is part of the Math Brain project, whose public repository is given in~\cite{MathBrainRepo}.
 
