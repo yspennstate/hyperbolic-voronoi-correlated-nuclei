@@ -1,5 +1,7 @@
 # Low-intensity Voronoi limits of correlated point processes in the hyperbolic plane
 
+[Paper (PDF)](paper/main.pdf)
+
 Zenodo: [doi:10.5281/zenodo.24238908](https://doi.org/10.5281/zenodo.24238908) (all versions).
 
 > Y. Shmalo, *Low-intensity Voronoi limits of correlated point processes in the hyperbolic plane*, November 2026.
